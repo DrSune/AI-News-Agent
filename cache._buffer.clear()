@@ -1,0 +1,8 @@
+
+### B. Modified database.py with Batch Support
+
+Key changes:
+1. Add `batch_insert_*` methods that accept lists
+2. Replace individual INSERTs with batch operations
+3. Add `flush_all()` method for transactional writes
+

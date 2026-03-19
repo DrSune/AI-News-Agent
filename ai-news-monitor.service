@@ -1,0 +1,25 @@
+[Unit]
+Description=AI News Monitor – Discord bot for AI model tracking
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/ai-news-monitor
+ExecStart=/home/pi/ai-news-monitor/venv/bin/python main.py
+Restart=always
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+
+# Environment
+EnvironmentFile=/home/pi/ai-news-monitor/.env
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/pi/ai-news-monitor/data
+
+[Install]
+WantedBy=multi-user.target
